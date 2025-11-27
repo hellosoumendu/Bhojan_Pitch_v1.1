@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhojan POS | Strategic Investor Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: "Energetic & Playful" (Vibrant Orange & Deep Slate) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Hook with the primary value proposition (₹30k Bundle) and North India focus.
+         2. Market Context: Why this region? Data points on growth and pain points.
+         3. Product & Pricing: Deep dive into the ₹30k breakdown using a Donut chart.
+         4. Geographic Strategy: A card-based grid visualizing the deployment of 22 field staff across 5 regions.
+         5. Operational Core: Detailed salary table and cost visualization (Horizontal Bar).
+         6. Financial Outlook: P&L projections and Unit Economics (Bar/Line).
+         7. Conclusion/Ask: Summary of the seed capital requirement.
+    -->
+    <!-- Visualization & Content Choices:
+         - Pricing Component: Donut Chart -> Best for showing parts of a whole (Device vs License vs Printer).
+         - Manpower Cost: Horizontal Bar Chart -> Allows long labels (Roles) and easy comparison of monthly spend.
+         - Financial Trends: Vertical Bar Chart -> Standard for comparing Revenue vs Burn over quarters.
+         - Geo Deployment: HTML/CSS Grid Cards with Progress Bars -> visualizes density of staff without using Maps/SVG.
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        /* Chart Container Styling - STRICT adherence to requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Max width constraint */
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px; /* Base height */
+            max-height: 400px; /* Max height constraint */
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px; /* Adjusted height for desktop */
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ea580c;
+            border-radius: 4px;
+        }
+
+        /* Utility for card hover effects */
+        .hover-lift {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <span class="text-3xl">🍛</span>
+                    <span class="font-bold text-xl tracking-tight text-slate-900">Bhojan <span class="text-orange-600">POS</span></span>
+                </div>
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#market" class="hover:text-orange-600 transition-colors">Market</a>
+                    <a href="#product" class="hover:text-orange-600 transition-colors">Product</a>
+                    <a href="#expansion" class="hover:text-orange-600 transition-colors">Expansion</a>
+                    <a href="#operations" class="hover:text-orange-600 transition-colors">Operations</a>
+                    <a href="#financials" class="px-4 py-2 bg-orange-600 text-white rounded-full hover:bg-orange-700 transition-colors shadow-md">Financials</a>
+                </div>
+                <!-- Mobile Nav Toggle (Placeholder functionality) -->
+                <div class="md:hidden text-2xl cursor-pointer">≡</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-24">
+
+        <!-- HERO SECTION -->
+        <section class="text-center space-y-8">
+            <div class="inline-block px-4 py-1.5 bg-orange-100 text-orange-800 font-bold text-xs uppercase tracking-wider rounded-full">
+                Investor Brief 2025
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tight">
+                Digitizing North India's <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-orange-400">Restaurant Ecosystem</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-xl text-slate-600 leading-relaxed">
+                Bhojan POS solves the "Hardware + Software + Compliance" puzzle with a revolutionary <strong>₹30,000 All-in-One Bundle</strong>. We are targeting the underserved Tier-2 markets of Delhi NCR, Punjab, HP, Tricity, and J&K.
+            </p>
+            
+            <!-- Key Stat Highlights -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-4xl font-bold text-slate-900 mb-1">₹30k</div>
+                    <div class="text-xs font-bold text-slate-500 uppercase">Entry Price</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-4xl font-bold text-slate-900 mb-1">22.8%</div>
+                    <div class="text-xs font-bold text-slate-500 uppercase">Market CAGR</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-4xl font-bold text-slate-900 mb-1">54</div>
+                    <div class="text-xs font-bold text-slate-500 uppercase">Sales/Month</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-4xl font-bold text-slate-900 mb-1">22</div>
+                    <div class="text-xs font-bold text-slate-500 uppercase">Field Staff</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKET & PROBLEM SECTION -->
+        <section id="market" class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-6">The Tier-2 Disconnect</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    While metros are saturated, North India's restaurant market is growing rapidly but remains operationally chaotic. Owners face three critical pain points that pure-software players ignore.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-4 items-start p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                        <div class="text-2xl">🧩</div>
+                        <div>
+                            <h3 class="font-bold text-slate-900">Fragmentation</h3>
+                            <p class="text-sm text-slate-500">Hardware, printer, and software often come from 3 different vendors. Support is a nightmare.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                        <div class="text-2xl">📉</div>
+                        <div>
+                            <h3 class="font-bold text-slate-900">Profit Leaks</h3>
+                            <p class="text-sm text-slate-500">58% of owners struggle with food waste. Lack of inventory control kills margins.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                        <div class="text-2xl">⚖️</div>
+                        <div>
+                            <h3 class="font-bold text-slate-900">Compliance Risk</h3>
+                            <p class="text-sm text-slate-500">GST changes and e-invoicing mandates are complex. Owners fear penalties.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-900 p-8 rounded-3xl text-white relative overflow-hidden">
+                <div class="relative z-10">
+                    <h3 class="text-xl font-bold text-orange-400 mb-4">Market Potential (2025-2030)</h3>
+                    <p class="text-slate-300 mb-6 text-sm">
+                        The Indian Restaurant Management Software market is poised for explosive growth. We are positioning to capture the North Indian share.
+                    </p>
+                    <!-- Chart: Market Growth -->
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+                <!-- Decorative Circle -->
+                <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-orange-600 rounded-full opacity-20 blur-3xl"></div>
+            </div>
+        </section>
+
+        <!-- PRODUCT & PRICING SECTION -->
+        <section id="product" class="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 md:p-12">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">The ₹30,000 "Disruptor" Bundle</h2>
+                <p class="text-slate-600">
+                    We don't just sell software. We sell a business in a box. Our <strong>Variant 1</strong> includes everything a new outlet needs to go live.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Pricing Breakdown Chart -->
+                <div>
+                    <div class="chart-container">
+                        <canvas id="pricingChart"></canvas>
+                    </div>
+                    <div class="text-center mt-4 text-sm text-slate-400">
+                        *Year 2 Renewal: Only ₹9,000 (Software License - 10%)
+                    </div>
+                </div>
+
+                <!-- Detailed List -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-slate-900 border-b pb-2">What's Inside the Box?</h3>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-lg">🖥️</span>
+                                <span class="font-medium text-slate-700">POS Device (Touchscreen)</span>
+                            </div>
+                            <span class="font-bold text-slate-900">₹10,000</span>
+                        </li>
+                        <li class="flex justify-between items-center group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-lg">💿</span>
+                                <span class="font-medium text-slate-700">Software License (1 Year)</span>
+                            </div>
+                            <span class="font-bold text-slate-900">₹10,000</span>
+                        </li>
+                        <li class="flex justify-between items-center group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-lg">🖨️</span>
+                                <span class="font-medium text-slate-700">Thermal Printer</span>
+                            </div>
+                            <span class="font-bold text-slate-900">₹5,000</span>
+                        </li>
+                        <li class="flex justify-between items-center group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-lg">🔧</span>
+                                <span class="font-medium text-slate-700">AMC & Support</span>
+                            </div>
+                            <span class="font-bold text-slate-900">₹2,000</span>
+                        </li>
+                        <li class="flex justify-between items-center group">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-lg">🚀</span>
+                                <span class="font-medium text-slate-700">Installation & Onboarding</span>
+                            </div>
+                            <span class="font-bold text-slate-900">₹3,000</span>
+                        </li>
+                    </ul>
+                    <div class="bg-orange-50 border border-orange-100 rounded-xl p-4 mt-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-orange-800 font-bold">Total Bundle Value</span>
+                            <span class="text-3xl font-extrabold text-orange-600">₹30,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GEOGRAPHIC EXPANSION -->
+        <section id="expansion">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Strategic Deployment</h2>
+                <p class="text-slate-600 max-w-3xl">
+                    We are deploying <strong>12 Sales Executives</strong> and <strong>10 Field Technicians</strong>. Our specific focus on "hilly terrain" (HP, J&K) gives us a physical support moat where competitors are remote-only.
+                </p>
+            </div>
+
+            <!-- Custom Grid Map (No SVG) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Delhi NCR -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-lift">
+                    <div class="flex justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-800">Delhi NCR</h3>
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded text-slate-600">High Vol</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Sales Force</span><span>3 Execs</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-orange-500 w-full"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Field Techs</span><span>3 Techs</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-600 w-full"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Punjab -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-lift">
+                    <div class="flex justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-800">Punjab</h3>
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded text-slate-600">Family Rest.</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Sales Force</span><span>3 Execs</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-orange-500 w-full"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Field Techs</span><span>2 Techs</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-600 w-[66%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Himachal -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-lift">
+                    <div class="flex justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-800">Himachal (HP)</h3>
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded text-slate-600">Tourist</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Sales Force</span><span>3 Execs</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-orange-500 w-full"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Field Techs</span><span>2 Techs</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-600 w-[66%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tricity -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-lift">
+                    <div class="flex justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-800">Tricity (Chd)</h3>
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded text-slate-600">Premium</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Sales Force</span><span>2 Execs</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-orange-500 w-[66%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Field Techs</span><span>2 Techs</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-600 w-[66%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- J&K -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover-lift">
+                    <div class="flex justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-800">Jammu & Kashmir</h3>
+                        <span class="text-xs font-bold px-2 py-1 bg-slate-100 rounded text-slate-600">Hotels</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Sales Force</span><span>1 Exec</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-orange-500 w-[33%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1 text-slate-500"><span>Field Techs</span><span>1 Tech</span></div>
+                            <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-slate-600 w-[33%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Expansion Note -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-sm flex flex-col justify-center items-center text-center text-white">
+                    <div class="text-3xl font-bold text-orange-400 mb-2">5 Cities</div>
+                    <p class="text-sm text-slate-300">Targeting High-Density clusters to maximize field efficiency.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OPERATIONS & COSTS -->
+        <section id="operations" class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Manpower & Burn</h2>
+                <p class="text-slate-600 mb-8">
+                    We are building a lean, high-performance team. The chart visualizes our monthly manpower allocation based on the specific salary bands provided.
+                </p>
+                <!-- Manpower Chart -->
+                <div class="chart-container">
+                    <canvas id="manpowerChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Detailed Table -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-50 text-slate-500 font-semibold uppercase text-xs">
+                        <tr>
+                            <th class="px-6 py-4">Role</th>
+                            <th class="px-6 py-4">Count</th>
+                            <th class="px-6 py-4">Salary/Mo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr><td class="px-6 py-3 font-medium">Project Manager</td><td class="px-6 py-3">1</td><td class="px-6 py-3 font-mono">₹70,000</td></tr>
+                        <tr><td class="px-6 py-3 font-medium">Backend Devs</td><td class="px-6 py-3">2</td><td class="px-6 py-3 font-mono">₹60,000</td></tr>
+                        <tr><td class="px-6 py-3 font-medium">QA Tester</td><td class="px-6 py-3">1</td><td class="px-6 py-3 font-mono">₹50,000</td></tr>
+                        <tr><td class="px-6 py-3 font-medium">DevOps</td><td class="px-6 py-3">1</td><td class="px-6 py-3 font-mono">₹50,000</td></tr>
+                        <tr><td class="px-6 py-3 font-medium">Frontend Devs</td><td class="px-6 py-3">2</td><td class="px-6 py-3 font-mono">₹45,000</td></tr>
+                        <tr><td class="px-6 py-3 font-medium">Graphic Designer</td><td class="px-6 py-3">1</td><td class="px-6 py-3 font-mono">₹35,000</td></tr>
+                        <tr class="bg-orange-50"><td class="px-6 py-3 font-bold text-orange-800">Field Ops (Sales/Tech)</td><td class="px-6 py-3 font-bold text-orange-800">22</td><td class="px-6 py-3 font-bold text-orange-800">~₹5.0 L</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- FINANCIALS -->
+        <section id="financials" class="bg-slate-900 text-white rounded-3xl p-8 md:p-12 relative overflow-hidden">
+            <!-- Decorative BG -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-orange-600 rounded-full opacity-10 blur-3xl -mr-20 -mt-20"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4">Financial Projections</h2>
+                    <p class="text-slate-400 mb-8">
+                        With 12 Sales Agents closing ~4.5 deals/month (54 Units/Month), we project significant revenue growth. However, the high hardware cost (~53% of bundle) and field force creates an initial capital requirement.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-white/10 p-4 rounded-xl">
+                            <div class="text-sm text-slate-400">Unit Cost (COGS)</div>
+                            <div class="text-xl font-bold">~₹16,000</div>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-xl border border-orange-500/50">
+                            <div class="text-sm text-orange-300">Unit Margin</div>
+                            <div class="text-xl font-bold text-orange-400">₹14,000</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <!-- Financial Chart -->
+                    <div class="chart-container">
+                        <canvas id="pnlChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center py-12 text-slate-400 text-sm">
+            <div class="mb-4 text-2xl">🍲</div>
+            <p class="font-medium text-slate-500">Bhojan POS Strategic Plan 2025</p>
+            <p>Confidential • For Investor Review Only</p>
+        </footer>
+
+    </main>
+
+    <!-- CHART LOGIC -->
+    <script>
+        // --- Shared Configurations ---
+        Chart.defaults.font.family = 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+        Chart.defaults.color = '#64748b';
+        
+        // Helper: Label Wrapping (Strictly adhering to requirement)
+        function formatLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + ' ' + words[i]).length <= 16) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Helper: Common Tooltip Config (Strictly adhering to requirement)
+        const commonTooltip = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // 1. Pricing Donut Chart
+        new Chart(document.getElementById('pricingChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['POS Device', 'Software Lic.', 'Printer', 'AMC', 'Install'].map(formatLabel),
+                datasets: [{
+                    data: [10000, 10000, 5000, 2000, 3000],
+                    backgroundColor: ['#1e293b', '#ea580c', '#94a3b8', '#cbd5e1', '#e2e8f0'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 12 } },
+                    tooltip: {
+                        ...commonTooltip,
+                        callbacks: {
+                            ...commonTooltip.callbacks,
+                            label: (ctx) => ' ₹' + ctx.raw.toLocaleString()
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Market Growth Chart (Area)
+        new Chart(document.getElementById('marketChart'), {
+            type: 'line',
+            data: {
+                labels: ['2025', '2026', '2027', '2028', '2029', '2030'],
+                datasets: [{
+                    label: 'Market Size (Projected)',
+                    data: [100, 122, 150, 184, 226, 277], // 22.8% CAGR simulation
+                    borderColor: '#f97316', // Orange-500
+                    backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: commonTooltip },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
+                    y: { display: false }
+                }
+            }
+        });
+
+        // 3. Manpower Costs (Horizontal Bar)
+        new Chart(document.getElementById('manpowerChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Development Team', 'Field Operations', 'Management/Admin', 'Marketing (Phase 2)'].map(formatLabel),
+                datasets: [{
+                    label: 'Monthly Cost (₹)',
+                    data: [345000, 500000, 315000, 75000], // Based on prompts
+                    backgroundColor: ['#334155', '#ea580c', '#64748b', '#cbd5e1'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: commonTooltip },
+                scales: {
+                    x: { ticks: { callback: (val) => '₹' + val/1000 + 'k' } }
+                }
+            }
+        });
+
+        // 4. Financial P&L (Vertical Bar)
+        new Chart(document.getElementById('pnlChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                datasets: [
+                    {
+                        label: 'Gross Revenue',
+                        data: [4200000, 4800000, 5100000, 5300000],
+                        backgroundColor: '#f97316',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Op. Expenses',
+                        data: [4500000, 4600000, 4700000, 4800000],
+                        backgroundColor: '#475569',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#cbd5e1' } },
+                    tooltip: commonTooltip
+                },
+                scales: {
+                    y: { 
+                        grid: { color: '#334155' },
+                        ticks: { color: '#94a3b8', callback: (val) => '₹' + val/100000 + 'L' }
+                    },
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
